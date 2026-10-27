@@ -162,6 +162,23 @@ namespace ToolKit
     // ToolKit Init
     g_proxy->Init();
 
+    // A standalone build (web or the desktop exe) has to pick its own startup
+    // scene: only the editor sets one, through PIE or the scene the workspace
+    // has open. Without this the app boots to an empty scene and Game::OnPlay
+    // reports that there is nothing to play.
+    if (GetSceneManager()->GetCurrentScene() == nullptr)
+    {
+      ScenePtr startupScene = GetSceneManager()->Create<Scene>(ScenePath("test.scene"));
+      if (startupScene != nullptr)
+      {
+        GetSceneManager()->SetCurrentScene(startupScene);
+      }
+      else
+      {
+        TK_ERR("Startup scene 'test.scene' could not be loaded.");
+      }
+    }
+
     // Register pre update function.
     TKUpdateFn preUpdateFn = [](float deltaTime)
     {
