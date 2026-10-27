@@ -13,7 +13,7 @@
 			<P t="11" name="Id" v="2978963876798453600"/>
 			<P t="19" name="MSAA">
 				<List size="4">
-					<CurrVal v="1"/>
+					<CurrVal v="2"/>
 					<0 valType="3" valName="Off" v="1"/>
 					<1 valType="3" valName="2x" v="2"/>
 					<2 valType="3" valName="4x" v="4"/>
